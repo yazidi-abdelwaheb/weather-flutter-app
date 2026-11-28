@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:my_app/pages/home/pages/Country.dart';
-import 'package:my_app/pages/home/pages/Gallery.dart';
+
 import 'package:my_app/screens/home/screens/contact.dart';
+import 'package:my_app/screens/home/screens/country.dart';
+import 'package:my_app/screens/home/screens/gallery.dart';
 import 'package:my_app/screens/home/screens/home.dart';
 import 'package:my_app/screens/home/screens/setting.dart';
 import 'package:my_app/screens/home/screens/weather.dart';
