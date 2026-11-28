@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class Weather extends StatelessWidget {
   const Weather({super.key});
+
+  static final String? weatherApiKey = dotenv.env['WEATHER_API_KEY'];
 
   handleGetWeather() {
     // Add your logic to fetch weather data here
