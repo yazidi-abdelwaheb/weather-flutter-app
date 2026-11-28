@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_app/widgets/appbar.dart';
-import 'package:my_app/widgets/btn.dart';
-import 'package:my_app/widgets/snack_bar.dart';
-import 'package:my_app/widgets/txt_input.dart';
+import 'package:my_app/shared/widgets/appbar.dart';
+import 'package:my_app/shared/widgets/btn.dart';
+import 'package:my_app/shared/widgets/snack_bar.dart';
+import 'package:my_app/shared/widgets/txt_input.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Signup extends StatelessWidget {

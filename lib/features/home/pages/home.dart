@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:my_app/screens/home/screens/weather.dart';
+import 'package:my_app/features/home/pages/weather.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});

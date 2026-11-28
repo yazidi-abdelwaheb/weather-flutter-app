@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_app/screens/home/index.dart';
-import 'package:my_app/screens/home/screens/contact.dart';
-import 'package:my_app/screens/home/screens/country.dart';
-import 'package:my_app/screens/home/screens/gallery.dart';
-import 'package:my_app/screens/home/screens/home.dart';
-import 'package:my_app/screens/home/screens/setting.dart';
-import 'package:my_app/screens/home/screens/weather.dart';
-import 'package:my_app/screens/signin.dart';
-import 'package:my_app/screens/signup.dart';
+import 'package:my_app/features/home/index.dart';
+import 'package:my_app/features/home/pages/contact.dart';
+import 'package:my_app/features/home/pages/country.dart';
+import 'package:my_app/features/home/pages/gallery.dart';
+import 'package:my_app/features/home/pages/home.dart';
+import 'package:my_app/features/home/pages/setting.dart';
+import 'package:my_app/features/home/pages/weather.dart';
+import 'package:my_app/features/auth/signin.dart';
+import 'package:my_app/features/auth/signup.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final GoRouter appRouter = GoRouter(

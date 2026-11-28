@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:my_app/widgets/appbar.dart';
-import 'package:my_app/widgets/drawer.dart';
-import 'package:my_app/screens/home/menu.dart';
+import 'package:my_app/shared/widgets/appbar.dart';
+import 'package:my_app/shared/widgets/drawer.dart';
+import 'package:my_app/features/home/menu.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class HomeIndex extends StatelessWidget {
