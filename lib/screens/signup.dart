@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:my_app/widgets/appbar.dart';
 import 'package:my_app/widgets/btn.dart';
-import 'package:my_app/widgets/snackBar.dart';
-import 'package:my_app/widgets/txt-input.dart';
+import 'package:my_app/widgets/snack_bar.dart';
+import 'package:my_app/widgets/txt_input.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Signup extends StatelessWidget {
-  late SharedPreferences _preferences;
-
   final TextEditingController inputUsername = TextEditingController();
   final TextEditingController inputPassword = TextEditingController();
   final TextEditingController inputFirstName = TextEditingController();
@@ -16,7 +15,8 @@ class Signup extends StatelessWidget {
   Signup({super.key});
 
   Future<void> handelPress(BuildContext context) async {
-    _preferences = await SharedPreferences.getInstance();
+    final preferences = await SharedPreferences.getInstance();
+    if (!context.mounted) return;
 
     final firstName = inputFirstName.text;
     final lastName = inputLastName.text;
@@ -29,12 +29,12 @@ class Signup extends StatelessWidget {
         password.isEmpty) {
       customSnackBar(context, "All fields are required!");
     } else {
-      _preferences.setString("firstName", firstName);
-      _preferences.setString("lastName", lastName);
-      _preferences.setString("username", username);
-      _preferences.setString("password", password);
-      Navigator.pop(context);
-      Navigator.pushNamed(context, "/sign-in");
+      await preferences.setString("firstName", firstName);
+      await preferences.setString("lastName", lastName);
+      await preferences.setString("username", username);
+      await preferences.setString("password", password);
+      if (!context.mounted) return;
+      context.go('/sign-in');
     }
   }
 
@@ -43,7 +43,7 @@ class Signup extends StatelessWidget {
     return Scaffold(
       appBar: const CustomAppBar(title: "Sign Up"),
       body: Center(
-        child: Container(
+        child: SizedBox(
           width: MediaQuery.of(context).size.width * 0.8,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -78,7 +78,7 @@ class Signup extends StatelessWidget {
                   const Text("I already have an account."),
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, "/sign-in");
+                      context.go('/sign-in');
                     },
                     child: const Text(
                       "Sign In?",

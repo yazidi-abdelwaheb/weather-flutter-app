@@ -9,65 +9,93 @@ import 'package:my_app/screens/home/screens/setting.dart';
 import 'package:my_app/screens/home/screens/weather.dart';
 import 'package:my_app/screens/signin.dart';
 import 'package:my_app/screens/signup.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-Map<String, WidgetBuilder> routes = {
-  '/sign-in': (context) => Signin(),
-  '/sign-up': (context) => Signup(),
-  '/home': (context) => const HomeIndex(),
-  
-};
+final GoRouter appRouter = GoRouter(
+  initialLocation: '/',
+  redirect: (context, state) async {
+    final preferences = await SharedPreferences.getInstance();
+    final isAuthenticated = preferences.getBool('isAuthenticated') ?? false;
+    final location = state.uri.path;
 
-GoRouter _router = GoRouter(
-  routes: <RouteBase>[
+    if (location == '/') {
+      return isAuthenticated ? '/home' : '/sign-in';
+    }
+
+    if (location.startsWith('/home') && !isAuthenticated) {
+      return '/sign-in';
+    }
+
+    if ((location == '/sign-in' || location == '/sign-up') && isAuthenticated) {
+      return '/home';
+    }
+
+    return null;
+  },
+  routes: [
+    GoRoute(
+      path: '/',
+      builder: (context, state) => const SizedBox.shrink(),
+    ),
     GoRoute(
       path: '/sign-in',
-      builder: (BuildContext context, GoRouterState state) => Signin(),
+      builder: (context, state) => Signin(),
     ),
     GoRoute(
       path: '/sign-up',
-      builder: (BuildContext context, GoRouterState state) => Signup(),
+      builder: (context, state) => Signup(),
     ),
-    GoRoute(
-      path: '/home',
-      builder: (BuildContext context, GoRouterState state) {
-        return const HomeIndex();
-      },
-      routes: <RouteBase>[
-        GoRoute(
-          path: '/',
-          builder: (BuildContext context, GoRouterState state) {
-            return const Home();
-          },
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) =>
+          HomeIndex(navigationShell: navigationShell),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/home',
+              builder: (context, state) => const Home(),
+            ),
+          ],
         ),
-        GoRoute(
-          path: '/country',
-          builder: (BuildContext context, GoRouterState state) {
-            return const Country();
-          },
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/home/weather',
+              builder: (context, state) => const Weather(),
+            ),
+          ],
         ),
-        GoRoute(
-          path: '/gallery',
-          builder: (BuildContext context, GoRouterState state) {
-            return const Gallery();
-          },
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/home/gallery',
+              builder: (context, state) => const Gallery(),
+            ),
+          ],
         ),
-        GoRoute(
-          path: '/contact',
-          builder: (BuildContext context, GoRouterState state) {
-            return const Contact();
-          },
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/home/country',
+              builder: (context, state) => const Country(),
+            ),
+          ],
         ),
-        GoRoute(
-          path: '/weather',
-          builder: (BuildContext context, GoRouterState state) {
-            return const Weather();
-          },
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/home/contact',
+              builder: (context, state) => const Contact(),
+            ),
+          ],
         ),
-        GoRoute(
-          path: '/setting',
-          builder: (BuildContext context, GoRouterState state) {
-            return const Setting();
-          },
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/home/setting',
+              builder: (context, state) => const Setting(),
+            ),
+          ],
         ),
       ],
     ),

@@ -21,7 +21,7 @@ class CustomDrawer extends StatelessWidget {
       child: Column(
         children: [
           DrawerHeader(
-            decoration: BoxDecoration(color: Colors.blue),
+            decoration: const BoxDecoration(color: Colors.blue),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -30,13 +30,18 @@ class CustomDrawer extends StatelessWidget {
                   height: 100,
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.white, width: 3),
-                    borderRadius: BorderRadius.all(Radius.circular(50)),
+                    borderRadius: const BorderRadius.all(Radius.circular(50)),
                   ),
-                  child: Image(
-                    image: AssetImage("assets/avatar.png"),
+                  child: ClipOval(
+                    child: Image.asset(
+                      "assets/avatar.png",
+                      width: 100,
+                      height: 100,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
-                SizedBox(width: 15),
+                const SizedBox(width: 15),
                 const Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.start,

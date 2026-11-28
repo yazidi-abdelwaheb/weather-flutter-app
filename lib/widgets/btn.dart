@@ -16,7 +16,6 @@ class CustomBtn extends StatelessWidget implements PreferredSizeWidget {
       width: double.infinity,
       height: 50,
       child: ElevatedButton(
-        child: Text(label),
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.blue,
           foregroundColor: Colors.white,
@@ -25,6 +24,7 @@ class CustomBtn extends StatelessWidget implements PreferredSizeWidget {
           ),
         ),
         onPressed: onPressed,
+        child: Text(label),
       ),
     );
   }

@@ -1,55 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:my_app/widgets/appbar.dart';
 import 'package:my_app/widgets/drawer.dart';
 import 'package:my_app/screens/home/menu.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class HomeIndex extends StatefulWidget {
-  const HomeIndex({super.key});
+class HomeIndex extends StatelessWidget {
+  final StatefulNavigationShell navigationShell;
 
-  @override
-  State<HomeIndex> createState() => _HomeState();
-}
+  const HomeIndex({super.key, required this.navigationShell});
 
-class _HomeState extends State<HomeIndex> {
-  late SharedPreferences _preferences;
-
-  int selectedIndex = 0;
-
-  Future<void> handelSignOut(BuildContext context) async {
-    _preferences = await SharedPreferences.getInstance();
-    _preferences.setBool('isAuthenticated', false);
-    Navigator.pushNamedAndRemoveUntil(
-      context,
-      "/sign-in",
-      (route) => false,
-    );
+  Future<void> handleSignOut(BuildContext context) async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setBool('isAuthenticated', false);
+    if (context.mounted) {
+      context.go('/sign-in');
+    }
   }
 
   void navigateToPage(int index) {
-    setState(() {
-      selectedIndex = index;
-    });
+    navigationShell.goBranch(index);
   }
 
   @override
   Widget build(BuildContext context) {
+    final selectedIndex = navigationShell.currentIndex;
+
     return Scaffold(
       appBar: CustomAppBar(title: pages[selectedIndex].title),
       drawer: CustomDrawer(
         pages: pages,
         selectedIndex: selectedIndex,
         onItemSelected: navigateToPage,
-        onSignOut: () => handelSignOut(context),
+        onSignOut: () => handleSignOut(context),
       ),
-      body: IndexedStack(
-        index: selectedIndex,
-        children: pages
-            .map<Widget>(
-              (page) => page.child as Widget,
-            )
-            .toList(),
-      ),
+      body: navigationShell,
     );
   }
 }
